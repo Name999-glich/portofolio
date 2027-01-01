@@ -472,16 +472,19 @@
             </div>
 
             <!-- CERTIFICATE 3 — EMPTY -->
-            <div class="sertif-card bg-white/5 border border-dashed border-white/20 p-6 rounded-3xl flex flex-col animate-fadeup delay-3">
-                <div class="w-full rounded-xl border border-dashed border-white/15 mb-5 flex flex-col items-center justify-center py-10 bg-white/5">
-                    <!-- 🖼️ REPLACE THIS WITH AN IMG TAG + onclick="openLightbox(...)" ONCE A PHOTO IS AVAILABLE -->
-                    <!-- EXAMPLE:
-                    <img src="LINK_FOTO" alt="sertif-3" class="foto-klik w-full h-auto object-cover rounded-xl"
-                         onclick="openLightbox('LINK_FOTO', 'Certificate 3 Title')">
-                    -->
-                    <i class="fa-solid fa-image text-white/20 text-4xl mb-2"></i>
-                    <p class="text-white/30 text-xs">No photo yet</p>
-                </div>
+              <div class="relative w-full rounded-xl overflow-hidden border border-white/10 mb-5 group"
+         onclick="openLightbox(this.querySelector('img').src, 'Judul Sertifikat 3')">
+        <div class="absolute inset-0 bg-gradient-to-tr from-amber-900/80 to-rose-900/80 flex items-center justify-center z-0">
+            <span class="bg-black/40 text-[10px] p-1.5 rounded font-bold">Certificate 3</span>
+        </div>
+        <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/CamScanner_01-01-2027_19.28.jpg?raw=true"
+             alt="Sertifikat 3"
+             class="foto-klik relative w-full h-auto object-cover z-10"
+             onerror="this.style.display='none'">
+        <div class="absolute bottom-2 right-2 z-20 bg-black/50 rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+            <i class="fa-solid fa-expand text-white text-xs"></i>
+        </div>
+    </div>
                 <!-- ✏️ CHANGE CERTIFICATE-3 TITLE -->
                 <h3 class="text-lg font-extrabold text-white">Certificate 3 Title</h3>
                 <!-- ✏️ CHANGE CERTIFICATE-3 DESCRIPTION -->
