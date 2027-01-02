@@ -16,6 +16,60 @@
         .halaman.active { display: block; }
         .card-karya { cursor: pointer; }
         .img-placeholder { background: linear-gradient(135deg, #1e1332, #3a1c40); border: 2px dashed rgba(255,255,255,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 180px; }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.92);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(4px);
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-close:hover { background: rgba(255, 255, 255, 0.25); }
+        .lightbox-caption {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: #fce7f3;
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
     </style>
 </head>
 <body class="min-h-screen bg-gradient-to-b from-[#1e1332] via-[#3a1c40] to-[#4a1835] text-rose-50 font-sans">
@@ -53,8 +107,7 @@
                 <button onclick="switchTab('lightroom')" id="btn-lightroom" class="tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
                     <i class="fa-solid fa-camera mr-2"></i>Adobe Lightroom
                 </button>
-            
-             <button onclick="switchTab('photoshop')" id="btn-photoshop" class="tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                <button onclick="switchTab('photoshop')" id="btn-photoshop" class="tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
                     <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Adobe Photoshop
                 </button>
             </div>
@@ -65,19 +118,16 @@
             <div id="tab-illustrator" class="tab-content active">
                 <div class="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
 
-                    <!-- ⬇️ ILLUSTRATOR WORK 1 — HAS IMAGE -->
+                    <!-- ILLUSTRATOR WORK 1 -->
                     <div onclick="openDetails('il-1')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO LINK il-1 -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/poster-01.png?raw=true" alt="il-1" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-center justify-center">
                                 <span class="opacity-0 group-hover:opacity-100 bg-amber-400 text-black font-bold text-xs px-4 py-2 rounded-full transition-all"><i class="fa-solid fa-eye mr-1"></i>View Details</span>
                             </div>
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
-                            <!-- ✏️ CHANGE TITLE il-1 -->
                             <h3 class="font-bold text-white">Weekend Big Deals Grocery</h3>
-                            <!-- ✏️ CHANGE SHORT DESCRIPTION il-1 -->
                             <p class="text-xs text-rose-100/70 mt-2">Desain brosur promosi yang informatif, dibuat untuk tugas sekolah.</p>
                             <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
                                 <p class="text-[11px] text-rose-300/60">Adobe Illustrator</p>
@@ -86,16 +136,13 @@
                         </div>
                     </div>
 
-                    <!-- ⬇️ ILLUSTRATOR WORK 2 — NO IMAGE YET -->
+                    <!-- ILLUSTRATOR WORK 2 -->
                     <div onclick="openDetails('il-2')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL il-2 BELOW (remove the CHANGE_URL... text and paste your GitHub photo link) -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/khayalan%20(01)-01.png?raw=true" alt="il-2" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
-                            <!-- ✏️ CHANGE TITLE il-2 BELOW -->
                             <h3 class="font-bold text-white">Illustrasi Khayalan</h3>
-                            <!-- ✏️ CHANGE DESCRIPTION il-2 BELOW -->
                             <p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_IL-2_HERE</p>
                             <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
                                 <p class="text-[11px] text-rose-300/60">Adobe Illustrator</p>
@@ -104,16 +151,13 @@
                         </div>
                     </div>
 
-                    <!-- ⬇️ ILLUSTRATOR WORK 3 -->
+                    <!-- ILLUSTRATOR WORK 3 -->
                     <div onclick="openDetails('il-3')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL il-3 BELOW (remove the CHANGE_URL... text and paste your GitHub photo link) -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/logo%20supermarket.png?raw=true" alt="il-3" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
-                            <!-- ✏️ CHANGE TITLE il-3 BELOW -->
                             <h3 class="font-bold text-white">Logo Supermarket TRA</h3>
-                            <!-- ✏️ CHANGE DESCRIPTION il-3 BELOW -->
                             <p class="text-xs text-rose-100/70 mt-2">Illustrasi logo supermarket</p>
                             <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
                                 <p class="text-[11px] text-rose-300/60">Adobe Illustrator</p>
@@ -122,16 +166,13 @@
                         </div>
                     </div>
 
-                    <!-- ⬇️ ILLUSTRATOR WORK 4 -->
+                    <!-- ILLUSTRATOR WORK 4 -->
                     <div onclick="openDetails('il-4')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL il-4 BELOW (remove the CHANGE_URL... text and paste your GitHub photo link) -->
                             <img src="CHANGE_URL_PHOTO_IL-4_HERE" alt="il-4" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
-                            <!-- ✏️ CHANGE TITLE il-4 BELOW -->
                             <h3 class="font-bold text-white">CHANGE_TITLE_IL-4_HERE</h3>
-                            <!-- ✏️ CHANGE DESCRIPTION il-4 BELOW -->
                             <p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_IL-4_HERE</p>
                             <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
                                 <p class="text-[11px] text-rose-300/60">Adobe Illustrator</p>
@@ -140,16 +181,13 @@
                         </div>
                     </div>
 
-                    <!-- ⬇️ ILLUSTRATOR WORK 5 -->
+                    <!-- ILLUSTRATOR WORK 5 -->
                     <div onclick="openDetails('il-5')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL il-5 BELOW (remove the CHANGE_URL... text and paste your GitHub photo link) -->
                             <img src="CHANGE_URL_PHOTO_IL-5_HERE" alt="il-5" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
-                            <!-- ✏️ CHANGE TITLE il-5 BELOW -->
                             <h3 class="font-bold text-white">CHANGE_TITLE_IL-5_HERE</h3>
-                            <!-- ✏️ CHANGE DESCRIPTION il-5 BELOW -->
                             <p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_IL-5_HERE</p>
                             <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
                                 <p class="text-[11px] text-rose-300/60">Adobe Illustrator</p>
@@ -167,19 +205,16 @@
             <div id="tab-lightroom" class="tab-content">
                 <div class="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
 
-                    <!-- ⬇️ LIGHTROOM WORK 1 — HAS IMAGE -->
+                    <!-- LIGHTROOM WORK 1 -->
                     <div onclick="openDetails('lr-1')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO LINK lr-1 -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/IMG_20260324_083130~2.jpg?raw=true" alt="lr-1" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-center justify-center">
                                 <span class="opacity-0 group-hover:opacity-100 bg-amber-400 text-black font-bold text-xs px-4 py-2 rounded-full transition-all"><i class="fa-solid fa-eye mr-1"></i>View Details</span>
                             </div>
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
-                            <!-- ✏️ CHANGE TITLE lr-1 -->
                             <h3 class="font-bold text-white">Pensive Teenage Portrait</h3>
-                            <!-- ✏️ CHANGE SHORT DESCRIPTION lr-1 -->
                             <p class="text-xs text-rose-100/70 mt-2">Potret reflektif seorang remaja yang menyatu dengan alam.</p>
                             <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
                                 <p class="text-[11px] text-rose-300/60">Adobe Lightroom</p>
@@ -188,40 +223,68 @@
                         </div>
                     </div>
 
-                    <!-- ⬇️ LIGHTROOM WORK 2-5 NO IMAGE YET -->
+                    <!-- LIGHTROOM WORK 2 -->
                     <div onclick="openDetails('lr-2')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL lr-2 BELOW -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/IMG_20251001_162530.jpg?raw=true" alt="lr-2" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between"><!-- ✏️ CHANGE TITLE lr-2 --><h3 class="font-bold text-white">CHANGE_TITLE_LR-2_HERE</h3><!-- ✏️ CHANGE DESCRIPTION lr-2 --><p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_LR-2_HERE</p><div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10"><p class="text-[11px] text-rose-300/60">Adobe Lightroom</p><span class="text-amber-400 text-xs">→</span></div></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-bold text-white">CHANGE_TITLE_LR-2_HERE</h3>
+                            <p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_LR-2_HERE</p>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
+                                <p class="text-[11px] text-rose-300/60">Adobe Lightroom</p>
+                                <span class="text-amber-400 text-xs">→</span>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- LIGHTROOM WORK 3 -->
                     <div onclick="openDetails('lr-3')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL lr-3 BELOW -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/IMG_20251119_073926.jpg?raw=true" alt="lr-3" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between"><!-- ✏️ CHANGE TITLE lr-3 --><h3 class="font-bold text-white">CHANGE_TITLE_LR-3_HERE</h3><!-- ✏️ CHANGE DESCRIPTION lr-3 --><p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_LR-3_HERE</p><div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10"><p class="text-[11px] text-rose-300/60">Adobe Lightroom</p><span class="text-amber-400 text-xs">→</span></div></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-bold text-white">CHANGE_TITLE_LR-3_HERE</h3>
+                            <p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_LR-3_HERE</p>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
+                                <p class="text-[11px] text-rose-300/60">Adobe Lightroom</p>
+                                <span class="text-amber-400 text-xs">→</span>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- LIGHTROOM WORK 4 -->
                     <div onclick="openDetails('lr-4')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL lr-4 BELOW -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/IMG-20260717-WA0003.jpg?raw=true" alt="lr-4" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between"><!-- ✏️ CHANGE TITLE lr-4 --><h3 class="font-bold text-white">CHANGE_TITLE_LR-4_HERE</h3><!-- ✏️ CHANGE DESCRIPTION lr-4 --><p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_LR-4_HERE</p><div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10"><p class="text-[11px] text-rose-300/60">Adobe Lightroom</p><span class="text-amber-400 text-xs">→</span></div></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-bold text-white">CHANGE_TITLE_LR-4_HERE</h3>
+                            <p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_LR-4_HERE</p>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
+                                <p class="text-[11px] text-rose-300/60">Adobe Lightroom</p>
+                                <span class="text-amber-400 text-xs">→</span>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- LIGHTROOM WORK 5 -->
                     <div onclick="openDetails('lr-5')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL lr-5 BELOW -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/IMG_20260309_152922.jpg?raw=true" alt="lr-5" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between"><!-- ✏️ CHANGE TITLE lr-5 --><h3 class="font-bold text-white">CHANGE_TITLE_LR-5_HERE</h3><!-- ✏️ CHANGE DESCRIPTION lr-5 --><p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_LR-5_HERE</p><div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10"><p class="text-[11px] text-rose-300/60">Adobe Lightroom</p><span class="text-amber-400 text-xs">→</span></div></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-bold text-white">CHANGE_TITLE_LR-5_HERE</h3>
+                            <p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_LR-5_HERE</p>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
+                                <p class="text-[11px] text-rose-300/60">Adobe Lightroom</p>
+                                <span class="text-amber-400 text-xs">→</span>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
             </div>
-
-      
 
             <!-- ====================== -->
             <!-- TAB ADOBE PHOTOSHOP    -->
@@ -229,19 +292,16 @@
             <div id="tab-photoshop" class="tab-content">
                 <div class="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
 
-                    <!-- ⬇️ PHOTOSHOP WORK 1 — HAS IMAGE -->
+                    <!-- PHOTOSHOP WORK 1 -->
                     <div onclick="openDetails('ps-1')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO LINK ps-1 -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/IMG_20251001_153507.jpg?raw=true" alt="ps-1" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-center justify-center">
                                 <span class="opacity-0 group-hover:opacity-100 bg-amber-400 text-black font-bold text-xs px-4 py-2 rounded-full transition-all"><i class="fa-solid fa-eye mr-1"></i>View Details</span>
                             </div>
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
-                            <!-- ✏️ CHANGE TITLE ps-1 -->
                             <h3 class="font-bold text-white">Light in a Dark Heart</h3>
-                            <!-- ✏️ CHANGE SHORT DESCRIPTION ps-1 -->
                             <p class="text-xs text-rose-100/70 mt-2">Karya visual kontras tinggi tentang harapan di kondisi gelap.</p>
                             <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
                                 <p class="text-[11px] text-rose-300/60">Adobe Photoshop</p>
@@ -250,34 +310,64 @@
                         </div>
                     </div>
 
-                    <!-- ⬇️ PHOTOSHOP WORK 2-5 NO IMAGE YET -->
+                    <!-- PHOTOSHOP WORK 2 -->
                     <div onclick="openDetails('ps-2')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL ps-2 BELOW -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/ga_tau.png?raw=true" alt="ps-2" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between"><!-- ✏️ CHANGE TITLE ps-2 --><h3 class="font-bold text-white">the seeker of tranquility</h3><!-- ✏️ CHANGE DESCRIPTION ps-2 --><p class="text-xs text-rose-100/70 mt-2">Karya Visual Art & Manipulation yang memadukan fotografi monokrom, aksen warna selektif, dan tipografi minimalis tentang pencarian ruang tenang.</p><div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10"><p class="text-[11px] text-rose-300/60">Adobe Photoshop</p><span class="text-amber-400 text-xs">→</span></div></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-bold text-white">the seeker of tranquility</h3>
+                            <p class="text-xs text-rose-100/70 mt-2">Karya Visual Art & Manipulation yang memadukan fotografi monokrom, aksen warna selektif, dan tipografi minimalis tentang pencarian ruang tenang.</p>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
+                                <p class="text-[11px] text-rose-300/60">Adobe Photoshop</p>
+                                <span class="text-amber-400 text-xs">→</span>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- PHOTOSHOP WORK 3 -->
                     <div onclick="openDetails('ps-3')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL ps-3 BELOW -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/MASH.png?raw=true" alt="ps-3" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between"><!-- ✏️ CHANGE TITLE ps-3 --><h3 class="font-bold text-white">beyond the monochrome</h3><!-- ✏️ CHANGE DESCRIPTION ps-3 --><p class="text-xs text-rose-100/70 mt-2">Sebuah karya edit grafis anime yang menampilkan Mash Kyrielight, memadukan latar belakang monokrom bertekstur halftone dengan potongan fokus penuh warna di dalam bingkai seleksi digital.</p><div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10"><p class="text-[11px] text-rose-300/60">Adobe Photoshop</p><span class="text-amber-400 text-xs">→</span></div></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-bold text-white">beyond the monochrome</h3>
+                            <p class="text-xs text-rose-100/70 mt-2">Sebuah karya edit grafis anime yang menampilkan Mash Kyrielight, memadukan latar belakang monokrom bertekstur halftone dengan potongan fokus penuh warna di dalam bingkai seleksi digital.</p>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
+                                <p class="text-[11px] text-rose-300/60">Adobe Photoshop</p>
+                                <span class="text-amber-400 text-xs">→</span>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- PHOTOSHOP WORK 4 -->
                     <div onclick="openDetails('ps-4')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL ps-4 BELOW -->
                             <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/mabye.png?raw=true" alt="ps-4" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between"><!-- ✏️ CHANGE TITLE ps-4 --><h3 class="font-bold text-white">Color Through the Gap (Fanart Photo Manipulation)</h3><!-- ✏️ CHANGE DESCRIPTION ps-4 --><p class="text-xs text-rose-100/70 mt-2">Eksplorasi selective color dan tipografi Jepang menggunakan aset fanart, memadukan latar monokrom gelap dengan fokus warna biru di dalam bingkai tangan. (Latihan olah digital; ilustrasi dasar milik kreator asli).</p><div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10"><p class="text-[11px] text-rose-300/60">Adobe Photoshop</p><span class="text-amber-400 text-xs">→</span></div></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-bold text-white">Color Through the Gap (Fanart Photo Manipulation)</h3>
+                            <p class="text-xs text-rose-100/70 mt-2">Eksplorasi selective color dan tipografi Jepang menggunakan aset fanart, memadukan latar monokrom gelap dengan fokus warna biru di dalam bingkai tangan. (Latihan olah digital; ilustrasi dasar milik kreator asli).</p>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
+                                <p class="text-[11px] text-rose-300/60">Adobe Photoshop</p>
+                                <span class="text-amber-400 text-xs">→</span>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- PHOTOSHOP WORK 5 -->
                     <div onclick="openDetails('ps-5')" class="card-karya bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col group hover:border-amber-400/40 hover:shadow-xl transition-all duration-300">
                         <div class="relative overflow-hidden bg-black/40">
-                            <!-- 🖼️ CHANGE PHOTO URL ps-5 BELOW -->
                             <img src="CHANGE_URL_PHOTO_PS-5_HERE" alt="ps-5" class="w-full h-auto block object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between"><!-- ✏️ CHANGE TITLE ps-5 --><h3 class="font-bold text-white">CHANGE_TITLE_PS-5_HERE</h3><!-- ✏️ CHANGE DESCRIPTION ps-5 --><p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_PS-5_HERE</p><div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10"><p class="text-[11px] text-rose-300/60">Adobe Photoshop</p><span class="text-amber-400 text-xs">→</span></div></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-bold text-white">CHANGE_TITLE_PS-5_HERE</h3>
+                            <p class="text-xs text-rose-100/70 mt-2">CHANGE_DESCRIPTION_PS-5_HERE</p>
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
+                                <p class="text-[11px] text-rose-300/60">Adobe Photoshop</p>
+                                <span class="text-amber-400 text-xs">→</span>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
@@ -287,7 +377,7 @@
     </div>
 
     <!-- ===================== -->
-    <!-- WORK DETAIL PAGE  -->
+    <!-- WORK DETAIL PAGES     -->
     <!-- ===================== -->
 
     <!-- DETAIL il-1 -->
@@ -298,28 +388,26 @@
             </button>
             <div class="grid md:grid-cols-2 gap-10 items-start">
                 <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
-                    <!-- 🖼️ CHANGE DETAIL PHOTO LINK il-1 -->
-                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/poster-01.png?raw=true" alt="il-1" class="w-full h-auto object-contain">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/poster-01.png?raw=true"
+                         alt="Weekend Big Deals Grocery"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
                 </div>
                 <div class="space-y-5">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Illustrator</span>
-                        <!-- ✏️ CHANGE DETAIL TITLE il-1 -->
                         <h1 class="text-3xl font-black text-white mt-2">Weekend Big Deals Grocery</h1>
                     </div>
-                    <!-- ✏️ CHANGE LONG DESCRIPTION il-1 -->
                     <p class="text-rose-100/80 leading-relaxed">Desain brosur promosi yang informatif dan rapi, dibuat untuk tugas sekolah. Menampilkan berbagai penawaran produk grocery dengan tata letak yang bersih dan menarik perhatian pembaca.</p>
                     <div class="space-y-3">
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3">
                             <i class="fa-solid fa-pen-nib text-amber-400 w-5"></i>
                             <div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Illustrator</p></div>
                         </div>
-                        <!-- ✏️ CHANGE CATEGORY il-1 -->
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3">
                             <i class="fa-solid fa-tag text-amber-400 w-5"></i>
                             <div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Design Brosur & Promosi</p></div>
                         </div>
-                        <!-- ✏️ CHANGE ADDITIONAL NOTE il-1 -->
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3">
                             <i class="fa-solid fa-graduation-cap text-amber-400 w-5"></i>
                             <div><p class="text-xs text-rose-200/50">Made for</p><p class="text-sm font-bold text-white">Task School SMKN 5 Tangsel</p></div>
@@ -341,28 +429,26 @@
             </button>
             <div class="grid md:grid-cols-2 gap-10 items-start">
                 <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
-                    <!-- 🖼️ CHANGE DETAIL PHOTO URL il-2 BELOW -->
-                    <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/khayalan%20(01)-01.png?raw=true" alt="il-2" class="w-full h-auto object-contain">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/khayalan%20(01)-01.png?raw=true"
+                         alt="Illustrasi Khayalan"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
                 </div>
                 <div class="space-y-5">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Illustrator</span>
-                        <!-- ✏️ CHANGE DETAIL TITLE il-2 -->
                         <h1 class="text-3xl font-black text-white mt-2">Illustrasi Khayalan</h1>
                     </div>
-                    <!-- ✏️ CHANGE LONG DESCRIPTION il-2 -->
                     <p class="text-rose-100/80 leading-relaxed">CHANGE_DESCRIPTION_PANJANG_IL-2_HERE</p>
                     <div class="space-y-3">
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3">
                             <i class="fa-solid fa-pen-nib text-amber-400 w-5"></i>
                             <div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Illustrator</p></div>
                         </div>
-                        <!-- ✏️ CHANGE CATEGORY il-2 -->
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3">
                             <i class="fa-solid fa-tag text-amber-400 w-5"></i>
                             <div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">CHANGE_CATEGORY_IL-2_HERE</p></div>
                         </div>
-                        <!-- ✏️ CHANGE ADDITIONAL NOTE il-2 -->
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3">
                             <i class="fa-solid fa-info-circle text-amber-400 w-5"></i>
                             <div><p class="text-xs text-rose-200/50">Description</p><p class="text-sm font-bold text-white">CHANGE_NOTE_IL-2_HERE</p></div>
@@ -382,16 +468,24 @@
         <section class="py-16 max-w-4xl mx-auto px-4">
             <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back to All Works</span></button>
             <div class="grid md:grid-cols-2 gap-10 items-start">
-                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL il-3 BELOW --><img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/logo%20supermarket.png?raw=true" alt="il-3" class="w-full h-auto object-contain"></div>
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/logo%20supermarket.png?raw=true"
+                         alt="Logo Supermarket TRA"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
                 <div class="space-y-5">
-                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Illustrator</span><!-- ✏️ CHANGE DETAIL TITLE il-3 --><h1 class="text-3xl font-black text-white mt-2">Logo Supermarket TRA</h1></div>
-                    <!-- ✏️ CHANGE LONG DESCRIPTION il-3 --><p class="text-rose-100/80 leading-relaxed">Illustrasi logo supermarket original bikinan saya, namanya TRA MARKET</p>
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Illustrator</span><h1 class="text-3xl font-black text-white mt-2">Logo Supermarket TRA</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Illustrasi logo supermarket original bikinan saya, namanya TRA MARKET</p>
                     <div class="space-y-3">
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-pen-nib text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Illustrator</p></div></div>
-                        <!-- ✏️ CHANGE CATEGORY il-3 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 3</p></div></div>
-                        <!-- ✏️ CHANGE NOTE il-3 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-info-circle text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Description</p><p class="text-sm font-bold text-white">Additional description here</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 3</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-info-circle text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Description</p><p class="text-sm font-bold text-white">Additional description here</p></div></div>
                     </div>
-                    <div class="flex gap-3 pt-2"><button onclick="openDetails('il-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button><button onclick="openDetails('il-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('il-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                        <button onclick="openDetails('il-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -402,16 +496,24 @@
         <section class="py-16 max-w-4xl mx-auto px-4">
             <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back to All Works</span></button>
             <div class="grid md:grid-cols-2 gap-10 items-start">
-                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL il-4 BELOW --><img src="CHANGE_URL_PHOTO_DETAIL_IL-4_HERE" alt="il-4" class="w-full h-auto object-contain"></div>
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="CHANGE_URL_PHOTO_DETAIL_IL-4_HERE"
+                         alt="Work 4 Title"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
                 <div class="space-y-5">
-                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Illustrator</span><!-- ✏️ CHANGE DETAIL TITLE il-4 --><h1 class="text-3xl font-black text-white mt-2">Work 4 Title</h1></div>
-                    <!-- ✏️ CHANGE LONG DESCRIPTION il-4 --><p class="text-rose-100/80 leading-relaxed">Full description of work 4 here...</p>
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Illustrator</span><h1 class="text-3xl font-black text-white mt-2">Work 4 Title</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Full description of work 4 here...</p>
                     <div class="space-y-3">
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-pen-nib text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Illustrator</p></div></div>
-                        <!-- ✏️ CHANGE CATEGORY il-4 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 4</p></div></div>
-                        <!-- ✏️ CHANGE NOTE il-4 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-info-circle text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Description</p><p class="text-sm font-bold text-white">Additional description here</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 4</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-info-circle text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Description</p><p class="text-sm font-bold text-white">Additional description here</p></div></div>
                     </div>
-                    <div class="flex gap-3 pt-2"><button onclick="openDetails('il-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button><button onclick="openDetails('il-5')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('il-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                        <button onclick="openDetails('il-5')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -422,16 +524,23 @@
         <section class="py-16 max-w-4xl mx-auto px-4">
             <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back to All Works</span></button>
             <div class="grid md:grid-cols-2 gap-10 items-start">
-                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL il-5 BELOW --><img src="CHANGE_URL_PHOTO_DETAIL_IL-5_HERE" alt="il-5" class="w-full h-auto object-contain"></div>
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="CHANGE_URL_PHOTO_DETAIL_IL-5_HERE"
+                         alt="Work 5 Title"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
                 <div class="space-y-5">
-                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Illustrator</span><!-- ✏️ CHANGE DETAIL TITLE il-5 --><h1 class="text-3xl font-black text-white mt-2">Work 5 Title</h1></div>
-                    <!-- ✏️ CHANGE LONG DESCRIPTION il-5 --><p class="text-rose-100/80 leading-relaxed">Full description of work 5 here...</p>
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Illustrator</span><h1 class="text-3xl font-black text-white mt-2">Work 5 Title</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Full description of work 5 here...</p>
                     <div class="space-y-3">
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-pen-nib text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Illustrator</p></div></div>
-                        <!-- ✏️ CHANGE CATEGORY il-5 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 5</p></div></div>
-                        <!-- ✏️ CHANGE NOTE il-5 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-info-circle text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Description</p><p class="text-sm font-bold text-white">Additional description here</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 5</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-info-circle text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Description</p><p class="text-sm font-bold text-white">Additional description here</p></div></div>
                     </div>
-                    <div class="flex gap-3 pt-2"><button onclick="openDetails('il-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button></div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('il-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -443,58 +552,274 @@
             <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back to All Works</span></button>
             <div class="grid md:grid-cols-2 gap-10 items-start">
                 <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
-                    <!-- 🖼️ CHANGE DETAIL PHOTO LINK lr-1 -->
-                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/IMG_20260324_083130~2.jpg?raw=true" alt="lr-1" class="w-full h-auto object-contain">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/IMG_20260324_083130~2.jpg?raw=true"
+                         alt="Pensive Teenage Portrait"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
                 </div>
                 <div class="space-y-5">
-                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><!-- ✏️ CHANGE DETAIL TITLE lr-1 --><h1 class="text-3xl font-black text-white mt-2">Pensive Teenage Portrait</h1></div>
-                    <!-- ✏️ CHANGE LONG DESCRIPTION lr-1 --><p class="text-rose-100/80 leading-relaxed">Potret reflektif seorang remaja yang menyatu dengan keindahan alam. Foto ini menangkap momen kontemplatif dengan nuansa warna yang dalam.</p>
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><h1 class="text-3xl font-black text-white mt-2">Pensive Teenage Portrait</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Potret reflektif seorang remaja yang menyatu dengan keindahan alam. Foto ini menangkap momen kontemplatif dengan nuansa warna yang dalam.</p>
                     <div class="space-y-3">
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div>
-                        <!-- ✏️ CHANGE CATEGORY lr-1 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Fotografi Portrait</p></div></div>
-                        <!-- ✏️ CHANGE TECHNIQUE lr-1 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-palette text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Technique</p><p class="text-sm font-bold text-white">Color Grading & Retouching</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Fotografi Portrait</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-palette text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Technique</p><p class="text-sm font-bold text-white">Color Grading & Retouching</p></div></div>
                     </div>
-                    <div class="flex gap-3 pt-2"><button onclick="openDetails('lr-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('lr-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- DETAIL lr-2 until lr-5 (template kosong) -->
-    <div id="halaman-lr-2" class="halaman"><section class="py-16 max-w-4xl mx-auto px-4"><button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button><div class="grid md:grid-cols-2 gap-10 items-start"><div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL lr-2 BELOW --><img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/IMG_20251001_162530.jpg?raw=true" alt="lr-2" class="w-full h-auto object-contain"></div><div class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><!-- ✏️ CHANGE TITLE lr-2 --><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_LR-2_HERE</h1></div><!-- ✏️ CHANGE DESCRIPTION lr-2 --><p class="text-rose-100/80 leading-relaxed">Full description of work 2...</p><div class="space-y-3"><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div><!-- ✏️ CHANGE CATEGORY lr-2 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 2</p></div></div></div><div class="flex gap-3 pt-2"><button onclick="openDetails('lr-1')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button><button onclick="openDetails('lr-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div></div></div></section></div>
-    <div id="halaman-lr-3" class="halaman"><section class="py-16 max-w-4xl mx-auto px-4"><button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button><div class="grid md:grid-cols-2 gap-10 items-start"><div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL lr-3 BELOW --><img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/IMG_20251119_073926.jpg?raw=true" alt="lr-3" class="w-full h-auto object-contain"></div><div class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><!-- ✏️ CHANGE TITLE lr-3 --><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_IL-3_HERE</h1></div><!-- ✏️ CHANGE DESCRIPTION lr-3 --><p class="text-rose-100/80 leading-relaxed">Full description of work 3...</p><div class="space-y-3"><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div><!-- ✏️ CHANGE CATEGORY lr-3 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 3</p></div></div></div><div class="flex gap-3 pt-2"><button onclick="openDetails('lr-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button><button onclick="openDetails('lr-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div></div></div></section></div>
-    <div id="halaman-lr-4" class="halaman"><section class="py-16 max-w-4xl mx-auto px-4"><button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button><div class="grid md:grid-cols-2 gap-10 items-start"><div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL lr-4 BELOW --><img src="https://github.com/Name999-glich/portofolio/blob/master/IMG-20260717-WA0003.jpg?raw=true" alt="lr-4" class="w-full h-auto object-contain"></div><div class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><!-- ✏️ CHANGE TITLE lr-4 --><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_IL-4_HERE</h1></div><!-- ✏️ CHANGE DESCRIPTION lr-4 --><p class="text-rose-100/80 leading-relaxed">Full description of work 4...</p><div class="space-y-3"><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div><!-- ✏️ CHANGE CATEGORY lr-4 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 4</p></div></div></div><div class="flex gap-3 pt-2"><button onclick="openDetails('lr-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button><button onclick="openDetails('lr-5')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div></div></div></section></div>
-    <div id="halaman-lr-5" class="halaman"><section class="py-16 max-w-4xl mx-auto px-4"><button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button><div class="grid md:grid-cols-2 gap-10 items-start"><div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL lr-5 BELOW --><img src="https://github.com/Name999-glich/portofolio/blob/master/IMG_20260309_152922.jpg?raw=true" alt="lr-5" class="w-full h-auto object-contain"></div><div class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><!-- ✏️ CHANGE TITLE lr-5 --><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_IL-5_HERE</h1></div><!-- ✏️ CHANGE DESCRIPTION lr-5 --><p class="text-rose-100/80 leading-relaxed">Full description of work 5...</p><div class="space-y-3"><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div><!-- ✏️ CHANGE CATEGORY lr-5 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 5</p></div></div></div><div class="flex gap-3 pt-2"><button onclick="openDetails('lr-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button></div></div></div></section></div>
+    <!-- DETAIL lr-2 -->
+    <div id="halaman-lr-2" class="halaman">
+        <section class="py-16 max-w-4xl mx-auto px-4">
+            <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/IMG_20251001_162530.jpg?raw=true"
+                         alt="CHANGE_TITLE_DETAIL_LR-2_HERE"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
+                <div class="space-y-5">
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_LR-2_HERE</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Full description of work 2...</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 2</p></div></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('lr-1')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                        <button onclick="openDetails('lr-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 
-   
+    <!-- DETAIL lr-3 -->
+    <div id="halaman-lr-3" class="halaman">
+        <section class="py-16 max-w-4xl mx-auto px-4">
+            <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/data%20buat%20potofolio/IMG_20251119_073926.jpg?raw=true"
+                         alt="CHANGE_TITLE_DETAIL_LR-3_HERE"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
+                <div class="space-y-5">
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_LR-3_HERE</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Full description of work 3...</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 3</p></div></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('lr-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                        <button onclick="openDetails('lr-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DETAIL lr-4 -->
+    <div id="halaman-lr-4" class="halaman">
+        <section class="py-16 max-w-4xl mx-auto px-4">
+            <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/IMG-20260717-WA0003.jpg?raw=true"
+                         alt="CHANGE_TITLE_DETAIL_LR-4_HERE"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
+                <div class="space-y-5">
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_LR-4_HERE</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Full description of work 4...</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 4</p></div></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('lr-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                        <button onclick="openDetails('lr-5')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DETAIL lr-5 -->
+    <div id="halaman-lr-5" class="halaman">
+        <section class="py-16 max-w-4xl mx-auto px-4">
+            <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/IMG_20260309_152922.jpg?raw=true"
+                         alt="CHANGE_TITLE_DETAIL_LR-5_HERE"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
+                <div class="space-y-5">
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Lightroom</span><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_LR-5_HERE</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Full description of work 5...</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-camera text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Lightroom</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 5</p></div></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('lr-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
     <!-- DETAIL ps-1 -->
     <div id="halaman-ps-1" class="halaman">
         <section class="py-16 max-w-4xl mx-auto px-4">
             <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back to All Works</span></button>
             <div class="grid md:grid-cols-2 gap-10 items-start">
                 <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
-                    <!-- 🖼️ CHANGE DETAIL PHOTO LINK ps-1 -->
-                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/IMG_20251001_153507.jpg?raw=true" alt="ps-1" class="w-full h-auto object-contain">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/IMG_20251001_153507.jpg?raw=true"
+                         alt="Light in a Dark Heart"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
                 </div>
                 <div class="space-y-5">
-                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><!-- ✏️ CHANGE DETAIL TITLE ps-1 --><h1 class="text-3xl font-black text-white mt-2">Light in a Dark Heart</h1></div>
-                    <!-- ✏️ CHANGE LONG DESCRIPTION ps-1 --><p class="text-rose-100/80 leading-relaxed">Karya visual kontras tinggi yang simbolik tentang harapan yang bersinar di kondisi gelap. Menggunakan teknik manipulasi cahaya untuk menciptakan narasi visual yang kuat.</p>
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><h1 class="text-3xl font-black text-white mt-2">Light in a Dark Heart</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Karya visual kontras tinggi yang simbolik tentang harapan yang bersinar di kondisi gelap. Menggunakan teknik manipulasi cahaya untuk menciptakan narasi visual yang kuat.</p>
                     <div class="space-y-3">
                         <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div>
-                        <!-- ✏️ CHANGE CATEGORY ps-1 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Manipulasi Digital</p></div></div>
-                        <!-- ✏️ CHANGE TECHNIQUE ps-1 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-circle-half-stroke text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Technique</p><p class="text-sm font-bold text-white">High Contrast & Light Manipulation</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Manipulasi Digital</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-circle-half-stroke text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Technique</p><p class="text-sm font-bold text-white">High Contrast & Light Manipulation</p></div></div>
                     </div>
-                    <div class="flex gap-3 pt-2"><button onclick="openDetails('ps-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('ps-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- DETAIL ps-2 until ps-5 -->
-    <div id="halaman-ps-2" class="halaman"><section class="py-16 max-w-4xl mx-auto px-4"><button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button><div class="grid md:grid-cols-2 gap-10 items-start"><div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL ps-2 BELOW --><img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/ga_tau.png?raw=true" alt="ps-2" class="w-full h-auto object-contain"></div><div class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><!-- ✏️ CHANGE TITLE ps-2 --><h1 class="text-3xl font-black text-white mt-2">the seeker of tranquility</h1></div><!-- ✏️ CHANGE DESCRIPTION ps-2 --><p class="text-rose-100/80 leading-relaxed">Sebuah karya manipulasi foto konseptual yang mengeksplorasi pencarian ketenangan di tengah hiruk-pikuk keseharian. Memadukan fotografi monokrom, aksen warna selektif, dan tipografi minimalis dua bahasa, karya ini mengajak penikmatnya untuk berhenti sejenak dan menemukan ruang tenangnya sendiri.</p><div class="space-y-3"><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div><!-- ✏️ CHANGE CATEGORY ps-2 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Visual Art & Manipulation</p></div></div></div><div class="flex gap-3 pt-2"><button onclick="openDetails('ps-1')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button><button onclick="openDetails('ps-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div></div></div></section></div>
-    <div id="halaman-ps-3" class="halaman"><section class="py-16 max-w-4xl mx-auto px-4"><button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button><div class="grid md:grid-cols-2 gap-10 items-start"><div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL ps-3 BELOW --><img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/MASH.png?raw=true" alt="ps-3" class="w-full h-auto object-contain"></div><div class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><!-- ✏️ CHANGE TITLE ps-3 --><h1 class="text-3xl font-black text-white mt-2">beyond the monochrome</h1></div><!-- ✏️ CHANGE DESCRIPTION ps-3 --><p class="text-rose-100/80 leading-relaxed">Sebuah karya edit grafis anime yang menampilkan Mash Kyrielight, memadukan tekstur halftone monokrom dengan potongan penuh warna yang hidup di bagian tengah. Dibingkai oleh garis seleksi ala Photoshop dan tipografi garis luar yang tegas, karya ini menggabungkan estetika poster modern dengan elemen antarmuka digital.</p><div class="space-y-3"><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div><!-- ✏️ CHANGE CATEGORY ps-3 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Digital Imaging & Fanart Manipulation</p></div></div></div><div class="flex gap-3 pt-2"><button onclick="openDetails('ps-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button><button onclick="openDetails('ps-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div></div></div></section></div>
-    <div id="halaman-ps-4" class="halaman"><section class="py-16 max-w-4xl mx-auto px-4"><button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button><div class="grid md:grid-cols-2 gap-10 items-start"><div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL ps-4 BELOW --><img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/mabye.png?raw=true" alt="ps-4" class="w-full h-auto object-contain"></div><div class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><!-- ✏️ CHANGE TITLE ps-4 --><h1 class="text-3xl font-black text-white mt-2">Color Through the Gap (Fanart Photo Manipulation)</h1></div><!-- ✏️ CHANGE DESCRIPTION ps-4 --><p class="text-rose-100/80 leading-relaxed">Eksplorasi teknik selective color dan tipografi vertikal Jepang ("Jika mengintip dari celah itu, kegelapan akan berwarna") yang menonjolkan fokus warna biru di dalam bingkai tangan di atas latar monokrom gelap. Karya ini merupakan latihan digital editing menggunakan aset fanart dari internet, dengan hak cipta ilustrasi dasar sepenuhnya milik kreator asli.</p><div class="space-y-3"><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div><!-- ✏️ CHANGE CATEGORY ps-4 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 4</p></div></div></div><div class="flex gap-3 pt-2"><button onclick="openDetails('ps-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button><button onclick="openDetails('ps-5')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button></div></div></div></section></div>
-    <div id="halaman-ps-5" class="halaman"><section class="py-16 max-w-4xl mx-auto px-4"><button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button><div class="grid md:grid-cols-2 gap-10 items-start"><div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10"><!-- 🖼️ CHANGE DETAIL PHOTO URL ps-5 BELOW --><img src="CHANGE_URL_PHOTO_DETAIL_PS-5_HERE" alt="ps-5" class="w-full h-auto object-contain"></div><div class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><!-- ✏️ CHANGE TITLE ps-5 --><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_IL-5_HERE</h1></div><!-- ✏️ CHANGE DESCRIPTION ps-5 --><p class="text-rose-100/80 leading-relaxed">Full description of work 5...</p><div class="space-y-3"><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div><!-- ✏️ CHANGE CATEGORY ps-5 --><div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 5</p></div></div></div><div class="flex gap-3 pt-2"><button onclick="openDetails('ps-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button></div></div></div></section></div>
+    <!-- DETAIL ps-2 -->
+    <div id="halaman-ps-2" class="halaman">
+        <section class="py-16 max-w-4xl mx-auto px-4">
+            <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/ga_tau.png?raw=true"
+                         alt="the seeker of tranquility"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
+                <div class="space-y-5">
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><h1 class="text-3xl font-black text-white mt-2">the seeker of tranquility</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Sebuah karya manipulasi foto konseptual yang mengeksplorasi pencarian ketenangan di tengah hiruk-pikuk keseharian. Memadukan fotografi monokrom, aksen warna selektif, dan tipografi minimalis dua bahasa, karya ini mengajak penikmatnya untuk berhenti sejenak dan menemukan ruang tenangnya sendiri.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Visual Art & Manipulation</p></div></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('ps-1')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                        <button onclick="openDetails('ps-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DETAIL ps-3 -->
+    <div id="halaman-ps-3" class="halaman">
+        <section class="py-16 max-w-4xl mx-auto px-4">
+            <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/MASH.png?raw=true"
+                         alt="beyond the monochrome"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
+                <div class="space-y-5">
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><h1 class="text-3xl font-black text-white mt-2">beyond the monochrome</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Sebuah karya edit grafis anime yang menampilkan Mash Kyrielight, memadukan tekstur halftone monokrom dengan potongan penuh warna yang hidup di bagian tengah. Dibingkai oleh garis seleksi ala Photoshop dan tipografi garis luar yang tegas, karya ini menggabungkan estetika poster modern dengan elemen antarmuka digital.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Digital Imaging & Fanart Manipulation</p></div></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('ps-2')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                        <button onclick="openDetails('ps-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DETAIL ps-4 -->
+    <div id="halaman-ps-4" class="halaman">
+        <section class="py-16 max-w-4xl mx-auto px-4">
+            <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="https://github.com/Name999-glich/portofolio/blob/master/New%20folder/mabye.png?raw=true"
+                         alt="Color Through the Gap (Fanart Photo Manipulation)"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
+                <div class="space-y-5">
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><h1 class="text-3xl font-black text-white mt-2">Color Through the Gap (Fanart Photo Manipulation)</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Eksplorasi teknik selective color dan tipografi vertikal Jepang ("Jika mengintip dari celah itu, kegelapan akan berwarna") yang menonjolkan fokus warna biru di dalam bingkai tangan di atas latar monokrom gelap. Karya ini merupakan latihan digital editing menggunakan aset fanart dari internet, dengan hak cipta ilustrasi dasar sepenuhnya milik kreator asli.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 4</p></div></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('ps-3')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                        <button onclick="openDetails('ps-5')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DETAIL ps-5 -->
+    <div id="halaman-ps-5" class="halaman">
+        <section class="py-16 max-w-4xl mx-auto px-4">
+            <button onclick="goBack()" class="flex items-center space-x-2 text-amber-300 hover:text-amber-400 mb-8 text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/10">
+                    <img src="CHANGE_URL_PHOTO_DETAIL_PS-5_HERE"
+                         alt="CHANGE_TITLE_DETAIL_PS-5_HERE"
+                         class="w-full h-auto object-contain cursor-zoom-in"
+                         onclick="openLightbox(this.src, this.alt)">
+                </div>
+                <div class="space-y-5">
+                    <div><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Adobe Photoshop</span><h1 class="text-3xl font-black text-white mt-2">CHANGE_TITLE_DETAIL_PS-5_HERE</h1></div>
+                    <p class="text-rose-100/80 leading-relaxed">Full description of work 5...</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-wand-magic-sparkles text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Software</p><p class="text-sm font-bold text-white">Adobe Photoshop</p></div></div>
+                        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl p-3"><i class="fa-solid fa-tag text-amber-400 w-5"></i><div><p class="text-xs text-rose-200/50">Category</p><p class="text-sm font-bold text-white">Category Works 5</p></div></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="openDetails('ps-4')" class="flex-1 py-3 bg-white/5 border border-white/10 text-rose-100 font-bold rounded-xl hover:bg-white/10 transition-all text-sm">← Previous</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightbox-img" src="" alt="">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="bg-black/40 border-t border-white/5 py-10 text-center text-xs text-rose-200/50">
@@ -524,6 +849,23 @@
             document.getElementById('halaman-list').classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption || '';
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup lightbox dengan tombol ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
     </script>
 </body>
 </html>
